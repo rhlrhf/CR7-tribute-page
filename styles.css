@@ -1,0 +1,247 @@
+/* --- GLOBAL STYLES & RESETS --- */
+body {
+  margin: 0;
+  font-family: sans-serif; /* A good default font */
+}
+
+img {
+  max-width: 100%; /* Makes all images responsive by default */
+  height: auto; /* Maintains the aspect ratio */
+}
+
+/* --- HERO SECTION STYLES --- */
+#hero {
+  height: 90vh;
+  background-image: url('Images/hero banner.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#hero h1 {
+  color: white;
+  font-size: 3rem;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+}
+
+/* --- BIO SECTION STYLES --- */
+#bio-section {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 40px;
+  background-color: #d9f3e6;
+}
+
+.bio-container {
+  flex: 1; 
+}
+
+.bio-images {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.bio-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* --- JOURNEY SECTION STYLES --- */
+#journey-section {
+  display: flex;
+  align-items: center;
+  gap: 30px;  
+  padding: 40px;
+  background-color: #e8f0fe;
+}
+
+.journey-container {
+  flex: 1;
+}
+
+.journey-images {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.journey-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* --- MAIN QUOTE SECTION STYLES --- */
+#quote-section-main {
+  position: relative;
+  background-color: #333;
+  color: white;
+  min-height: 400px;
+  overflow: hidden;
+  display: flex;
+  font-size: 5rem;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  z-index: 2;
+}
+
+
+/* Background Circle 1 */
+#quote-section-main::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -50px;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+/* Background Circle 2 */
+#quote-section-main::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  bottom: -100px;
+  right: 5%;
+  width: 400px;
+  height: 400px;
+  background-color: rgba(0, 150, 255, 0.1);
+  border-radius: 50%;
+}
+
+/* --- IMAGES & QUOTES SECTION STYLES --- */
+#images-quotes-section {
+  position: relative; /* Parent for positioning */
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9f9f9;
+}
+
+.background-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.quotes-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-size: 5rem;
+  color: #333;
+}
+
+/* Container for the overlapping circles */
+.images-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Style all the circle images */
+.images-container img {
+  position: absolute;
+  width: 35rem;
+  height: 35rem;
+  border-radius: 50%;
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  opacity: 0.1;
+}
+
+/* Position each circle for the "Audi" effect */
+.images-container img:nth-child(1) {
+  top: 2%; 
+  left: 1%;
+}
+.images-container img:nth-child(2) {
+  top: 8%;
+  left: 20%;
+}
+.images-container img:nth-child(3) {
+  top: 2%;
+  left: 45%;
+}
+.images-container img:nth-child(4) {
+  top: 8%;
+  left: 69%;
+}
+
+/* --- FOOTER STYLES --- */
+footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* --- RESPONSIVE STYLES --- */
+@media (max-width: 768px) {
+
+  /* This tells the bio and journey sections to stack vertically on small screens */
+  #bio-section, #journey-section {
+    flex-direction: column;
+  }
+
+  /* Make the hero text a bit smaller on mobile */
+  #hero h1 {
+    font-size: 2rem;
+  }
+
+  .quotes-container
+  {
+    font-size: 2.5rem;
+  }  
+
+  /* First, let's hide all the circles by default on mobile */
+  .images-container img {
+    display: none;
+  }
+  
+  /* Now, we'll selectively show and style only the first two */
+  
+  /* Circle 1 on Mobile */
+  .images-container img:nth-child(1) {
+    display: block; /* Make it visible again */
+    width: 12rem;   /* Give it a good size for mobile */
+    height: 12rem;
+    top: -1rem;     /* Position it in the top-left */
+    left: 10rem;
+  }
+
+  /* Circle 2 on Mobile */
+  .images-container img:nth-child(2) {
+    display: block; /* Make it visible again */
+    width: 12rem;
+    height: 12rem;
+    bottom: -4rem;  /* Position it in the bottom-right */
+    right: 4rem;
+  }
+  
+}
+
